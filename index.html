@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ronna Labs | Practical AI for Seattle small businesses</title>
+  <meta name="description" content="Ronna Labs helps Seattle small businesses put AI to work: hands-on setup of practical tools for customer messages, orders, scheduling, and more, built around how your business already runs.">
+  <link rel="canonical" href="https://ronnalabs.ai/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ronna Labs">
+  <meta property="og:title" content="Ronna Labs | Practical AI for Seattle small businesses">
+  <meta property="og:description" content="Hands-on help setting up AI tools that save small businesses hours every week.">
+  <meta property="og:url" content="https://ronnalabs.ai/">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #14213d;
+      --muted: #5b6475;
+      --accent: #e4572e;
+      --accent-dark: #c2441f;
+      --bg: #ffffff;
+      --soft: #f6f4f0;
+      --line: #e6e2da;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-dark); }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; color: var(--ink); text-decoration: none; }
+    .brand-mark { width: 30px; height: 30px; }
+    .nav-links { display: flex; gap: 22px; align-items: center; }
+    .nav-links a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+    .nav-links a.cta { background: var(--accent); color: #fff; padding: 8px 16px; border-radius: 999px; }
+    .nav-links a.cta:hover { background: var(--accent-dark); }
+
+    /* Hero */
+    .hero { padding: 88px 0 72px; background: linear-gradient(180deg, var(--soft) 0%, var(--bg) 100%); }
+    .eyebrow { font-weight: 600; color: var(--accent-dark); letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.8rem; margin: 0 0 14px; }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.3rem); line-height: 1.12; margin: 0 0 20px; letter-spacing: -0.02em; max-width: 760px; }
+    .lead { font-size: 1.15rem; color: var(--muted); max-width: 640px; margin: 0 0 32px; }
+    .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 999px; }
+    .btn:hover { background: var(--accent-dark); }
+    .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); margin-left: 10px; }
+    .btn-ghost:hover { background: var(--soft); }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    section.alt { background: var(--soft); }
+    h2 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); margin: 0 0 12px; letter-spacing: -0.01em; }
+    .section-intro { color: var(--muted); max-width: 640px; margin: 0 0 36px; }
+
+    .grid { display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); }
+    .card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+    section.alt .card { background: #fff; }
+    .card h3 { margin: 10px 0 8px; font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+    .icon { width: 38px; height: 38px; border-radius: 10px; background: #fde8e1; display: grid; place-items: center; font-size: 1.15rem; }
+
+    .steps { display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); counter-reset: step; }
+    .step { position: relative; padding: 24px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
+    .step::before { counter-increment: step; content: counter(step); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; margin-bottom: 12px; }
+    .step h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .step p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+
+    .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; }
+    .about ul { padding-left: 18px; color: var(--muted); margin: 0; }
+    .about li { margin-bottom: 8px; }
+
+    .contact { text-align: center; }
+    .contact .section-intro { margin-left: auto; margin-right: auto; }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 0.9rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    footer a { color: var(--muted); }
+
+    @media (max-width: 860px) {
+      .grid, .steps { grid-template-columns: 1fr 1fr; }
+      .about { grid-template-columns: 1fr; gap: 24px; }
+    }
+    @media (max-width: 600px) {
+      .nav-links a:not(.cta) { display: none; }
+      .hero { padding: 60px 0 52px; }
+      section { padding: 56px 0; }
+      .grid, .steps { grid-template-columns: 1fr; }
+      .btn-ghost { margin-left: 0; margin-top: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Ronna Labs home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#14213d"/><path d="M22 46V18h12c6 0 10 3.6 10 9s-3.4 8.2-7.6 8.9L45 46h-7.2l-8-9.7H28.5V46H22zm6.5-15h5.3c2.7 0 4.4-1.5 4.4-4s-1.7-3.9-4.4-3.9h-5.3V31z" fill="#fff"/><circle cx="48" cy="17" r="5" fill="#e4572e"/></svg>
+        Ronna Labs
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#services">What we do</a>
+        <a href="#how">How it works</a>
+        <a href="#about">About</a>
+        <a class="cta" href="#contact">Get in touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Seattle · Practical AI for small businesses</p>
+        <h1>Put AI to work in your business, without the jargon.</h1>
+        <p class="lead">We sit down with you, learn how your week actually runs, and set up simple AI tools that take the busywork off your plate: answering customers, keeping track of orders, scheduling, and more. You keep running them yourself.</p>
+        <a class="btn" href="#contact">Book a conversation</a>
+        <a class="btn btn-ghost" href="#services">See what we help with</a>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="wrap">
+        <h2>What we help with</h2>
+        <p class="section-intro">Small, practical setups that fit the tools you already use, like your email, phone, spreadsheets, and point-of-sale system.</p>
+        <div class="grid">
+          <div class="card"><div class="icon">💬</div><h3>Customer messages &amp; reviews</h3><p>Draft replies to inquiries and online reviews in your own voice, so customers hear back in minutes instead of days.</p></div>
+          <div class="card"><div class="icon">📦</div><h3>Orders &amp; inventory</h3><p>Turn sales exports and order messages into a simple tracker and a weekly summary of what's selling and what to restock.</p></div>
+          <div class="card"><div class="icon">🗓️</div><h3>Scheduling &amp; staff updates</h3><p>Templates and quick workflows for shift changes, reminders, and the messages you send every week.</p></div>
+          <div class="card"><div class="icon">✍️</div><h3>Marketing in your voice</h3><p>Menus, product descriptions, social posts, and emails, written faster and kept consistent with how you talk to customers.</p></div>
+          <div class="card"><div class="icon">🌐</div><h3>Getting found online</h3><p>A simple website and business listings that tell your story clearly, in more than one language if your customers need it.</p></div>
+          <div class="card"><div class="icon">🎓</div><h3>Training &amp; workshops</h3><p>Hands-on sessions for you and your team on using AI safely and well, and on knowing when not to use it.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="alt">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <p class="section-intro">No long contracts and no software you'll never use. Just a few focused sessions.</p>
+        <div class="steps">
+          <div class="step"><h3>Listen first</h3><p>We spend time with you mapping your week: where the hours go, what keeps slipping, and what you wish were easier.</p></div>
+          <div class="step"><h3>Build together</h3><p>We set up two or three tools that solve those problems, using what you already have, and try them on your real work.</p></div>
+          <div class="step"><h3>Hand it off</h3><p>You get a one-page playbook so you can run everything yourself, and we follow up a couple of weeks later to fix what isn't sticking.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about">
+        <div>
+          <h2>About</h2>
+          <p>Ronna Labs is run by <a href="https://ishanpakuwal.com" target="_blank" rel="noopener">Ishan Pakuwal</a>, a Seattle-based software engineer who builds reliable large-scale systems and researches how to make AI systems safer and more trustworthy.</p>
+          <p>The goal is simple: help local businesses get the real benefits of AI, with tools that are dependable, honest about their limits, and easy to keep running.</p>
+        </div>
+        <div>
+          <ul>
+            <li>MIT, B.S. in Computer Science and Engineering</li>
+            <li>AI safety research on making AI agents' reports honest and reliable</li>
+            <li>Guest lecturer on AI-assisted work and personal productivity</li>
+            <li>Organizer of Incubate Nepal, helping students learn through hands-on projects</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="alt contact">
+      <div class="wrap">
+        <h2>Let's talk about your business</h2>
+        <p class="section-intro">Tell us a little about what you do and what's taking up your time. We'll reply within a couple of days.</p>
+        <a class="btn" href="mailto:ishanpakuwal@gmail.com?subject=Ronna%20Labs%20inquiry">Email us</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Ronna Labs · Seattle, WA</span>
+      <span><a href="https://ishanpakuwal.com" target="_blank" rel="noopener">ishanpakuwal.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>
